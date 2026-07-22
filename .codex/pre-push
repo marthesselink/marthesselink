@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+
+repo_root=$(git rev-parse --show-toplevel)
+cd "$repo_root"
+
+git diff-tree --check --root HEAD
+xmllint --noout assets/signature-light.svg assets/signature-dark.svg
+
+git show HEAD:README.md | rg -q 'prefers-color-scheme: dark'
+git show HEAD:README.md | rg -q 'prefers-color-scheme: light'
+git show HEAD:README.md | rg -q 'I build useful systems that do their best work out of sight\.'
+git show HEAD:README.md | rg -q 'https://puls3\.io'
+
+if rg -n '<script|<foreignObject|xlink:href=|href=' assets; then
+  echo 'Active or externally linked SVG content is not allowed.' >&2
+  exit 1
+fi
