@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="180" viewBox="0 0 960 180" role="img" aria-labelledby="title desc">
   <title id="title">MH monogram hidden inside two offset playing cards</title>
-  <desc id="desc">A precise light monogram sits inside a pair of understated playing-card outlines. Occasionally, a narrow violet reflection passes across the mark.</desc>
+  <desc id="desc">A precise light monogram sits inside a pair of understated playing-card outlines. The rear card slowly shifts while a narrow violet reflection passes across the mark.</desc>
 
   <defs>
     <clipPath id="moving-slice" clipPathUnits="userSpaceOnUse">
@@ -25,6 +25,9 @@
     .deck {
       stroke: var(--quiet);
       stroke-width: 1;
+      transform-box: view-box;
+      transform-origin: 480px 93px;
+      animation: deal 6s cubic-bezier(.65, 0, .35, 1) infinite;
     }
 
     .face {
@@ -40,31 +43,37 @@
       fill: var(--accent);
       opacity: 0;
       transform: translateY(3px);
-      animation: reflection 8s var(--move) infinite;
+      animation: reflection 6s var(--move) infinite;
     }
 
     .aperture {
       transform: translateX(296px);
-      animation: aperture 8s var(--move) infinite;
+      animation: aperture 6s var(--move) infinite;
     }
 
     .pip {
       fill: var(--accent);
     }
 
+    @keyframes deal {
+      0%, 8%, 100% { transform: translate(-5px, 5px) rotate(-3deg); }
+      45%, 55% { transform: translate(7px, -2px) rotate(1.5deg); }
+    }
+
     @keyframes aperture {
-      0%, 12% { transform: translateX(296px); }
-      24%, 100% { transform: translateX(670px); }
+      0%, 29% { transform: translateX(296px); }
+      55%, 100% { transform: translateX(670px); }
     }
 
     @keyframes reflection {
-      0%, 11% { opacity: 0; }
-      13%, 23% { opacity: 1; }
-      25%, 100% { opacity: 0; }
+      0%, 28% { opacity: 0; }
+      30%, 54% { opacity: 1; }
+      56%, 100% { opacity: 0; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       .aperture,
+      .deck,
       .reflection {
         animation: none;
       }
