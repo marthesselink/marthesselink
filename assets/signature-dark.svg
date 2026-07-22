@@ -1,140 +1,97 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="180" viewBox="0 0 960 180" role="img" aria-labelledby="title desc">
-  <title id="title">MH hidden in an unfinished playing card</title>
-  <desc id="desc">A restrained line drawing reveals the MH monogram inside a fragmented playing card, while a violet line briefly redirects the eye.</desc>
+  <title id="title">MH monogram hidden inside two offset playing cards</title>
+  <desc id="desc">A precise light monogram sits inside a pair of understated playing-card outlines. Occasionally, a narrow violet reflection passes across the mark.</desc>
+
+  <defs>
+    <clipPath id="moving-slice" clipPathUnits="userSpaceOnUse">
+      <rect class="aperture" x="-14" y="34" width="10" height="112" />
+    </clipPath>
+  </defs>
 
   <style>
     :root {
-      --ink: #f1edf5;
-      --quiet: #968b9f;
+      --ink: #eee9f1;
+      --quiet: #5d5662;
       --accent: #a78bfa;
-      --ease: cubic-bezier(.65, 0, .35, 1);
+      --move: cubic-bezier(.16, 1, .3, 1);
     }
 
-    .horizon,
-    .ghost,
-    .card,
-    .monogram,
-    .tell {
+    .deck,
+    .face {
       fill: none;
       vector-effect: non-scaling-stroke;
-      stroke-linecap: square;
-      stroke-linejoin: bevel;
     }
 
-    .horizon {
+    .deck {
       stroke: var(--quiet);
       stroke-width: 1;
-      opacity: .22;
     }
 
-    .ghost {
-      fill: none;
-      stroke: var(--quiet);
-      stroke-width: 1;
-      opacity: .17;
-      vector-effect: non-scaling-stroke;
-    }
-
-    .card {
-      stroke: var(--quiet);
-      stroke-width: 1.5;
-      stroke-dasharray: 570;
-      stroke-dashoffset: 570;
-      opacity: .15;
-      animation: draw-card 10s var(--ease) infinite;
-      animation-delay: -4s;
-    }
-
-    .monogram {
+    .face {
       stroke: var(--ink);
-      stroke-width: 8;
-      stroke-dasharray: 330;
-      stroke-dashoffset: 330;
-      opacity: 0;
-      animation: reveal-mark 10s var(--ease) infinite;
-      animation-delay: -4s;
+      stroke-width: 1.5;
     }
 
-    .tell {
-      stroke: var(--accent);
-      stroke-width: 2;
-      stroke-dasharray: 82;
-      stroke-dashoffset: 82;
-      opacity: 0;
-      animation: show-tell 10s var(--ease) infinite;
-      animation-delay: -4s;
+    .mark {
+      fill: var(--ink);
     }
 
-    .cut {
+    .reflection {
       fill: var(--accent);
       opacity: 0;
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: flash-cut 10s var(--ease) infinite;
-      animation-delay: -4s;
+      transform: translateY(3px);
+      animation: reflection 8s var(--move) infinite;
     }
 
-    .symbol {
-      transform-box: view-box;
-      transform-origin: 480px 90px;
+    .aperture {
+      transform: translateX(296px);
+      animation: aperture 8s var(--move) infinite;
     }
 
-    @keyframes draw-card {
-      0%, 6% { stroke-dashoffset: 570; opacity: .10; }
-      28%, 58% { stroke-dashoffset: 0; opacity: .36; }
-      76%, 100% { stroke-dashoffset: -570; opacity: .08; }
+    .pip {
+      fill: var(--accent);
     }
 
-    @keyframes reveal-mark {
-      0%, 16% { stroke-dashoffset: 330; opacity: 0; }
-      34%, 56% { stroke-dashoffset: 0; opacity: .92; }
-      70%, 100% { stroke-dashoffset: -330; opacity: 0; }
+    @keyframes aperture {
+      0%, 12% { transform: translateX(296px); }
+      24%, 100% { transform: translateX(670px); }
     }
 
-    @keyframes show-tell {
-      0%, 26% { stroke-dashoffset: 82; opacity: 0; }
-      39%, 61% { stroke-dashoffset: 0; opacity: .92; }
-      72%, 100% { stroke-dashoffset: -82; opacity: 0; }
-    }
-
-    @keyframes flash-cut {
-      0%, 35% { opacity: 0; transform: translateX(-5px); }
-      43%, 58% { opacity: .86; transform: translateX(0); }
-      68%, 100% { opacity: 0; transform: translateX(5px); }
+    @keyframes reflection {
+      0%, 11% { opacity: 0; }
+      13%, 23% { opacity: 1; }
+      25%, 100% { opacity: 0; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .card,
-      .monogram,
-      .tell,
-      .cut {
+      .aperture,
+      .reflection {
         animation: none;
       }
 
-      .card { stroke-dashoffset: 0; opacity: .36; }
-      .monogram { stroke-dashoffset: 0; opacity: .92; }
-      .tell { stroke-dashoffset: 0; opacity: .92; }
-      .cut { opacity: .86; }
+      .reflection { opacity: 0; }
     }
 
     @media (max-width: 480px) {
-      .horizon { opacity: .15; }
-      .symbol { transform: scale(1.55); }
+      .symbol {
+        transform: scale(1.55);
+        transform-box: view-box;
+        transform-origin: 480px 90px;
+      }
     }
   </style>
 
-  <path class="horizon" d="M88 90H369M591 90H872" />
-  <g class="symbol">
-    <path class="ghost" d="M411 22H549L571 44V78M571 128V136L549 158H501M449 158H411L389 136V111M389 71V44L411 22" />
-    <path
-      class="card"
-      d="M411 22H549L571 44V136L549 158H411L389 136V44L411 22Z"
-    />
-    <path
-      class="monogram"
-      d="M416 123L434 58H452L463 99L486 58H505L487 123M514 123L532 58M523 91H554M545 123L563 58"
-    />
-    <path class="tell" d="M372 132L395 48M566 132L589 48" />
-    <path class="cut" d="M472 56H480L461 125H453Z" />
+  <g class="symbol" aria-hidden="true">
+    <rect class="deck" x="312" y="45" width="336" height="96" rx="7" transform="rotate(-3 480 93)" />
+    <rect class="face" x="304" y="38" width="352" height="104" rx="7" />
+
+    <path class="mark" d="M355 119V61h19l31 35 31-35h19v58h-20V89l-30 34-30-34v30H355Zm135-58h21v21h54V61h21v58h-21V101h-54v18h-21V61Z" />
+
+    <g clip-path="url(#moving-slice)">
+      <path class="reflection" d="M355 119V61h19l31 35 31-35h19v58h-20V89l-30 34-30-34v30H355Zm135-58h21v21h54V61h21v58h-21V101h-54v18h-21V61Z" />
+    </g>
+
+    <rect class="pip" x="323" y="55" width="5" height="5" rx="1" />
+    <rect class="pip" x="632" y="120" width="5" height="5" rx="1" />
   </g>
 </svg>

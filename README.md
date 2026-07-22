@@ -3,7 +3,7 @@
     <source media="(prefers-color-scheme: dark)" srcset="./assets/signature-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/signature-light.svg">
     <img
-      alt="An abstract playing card drawn in fragments around the MH monogram, crossed by one violet misdirection line."
+      alt="A geometric MH monogram set inside two subtly offset playing cards."
       src="./assets/signature-light.svg"
       width="960"
     >
